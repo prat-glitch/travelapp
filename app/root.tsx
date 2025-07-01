@@ -22,6 +22,20 @@ export const links: Route.LinksFunction = () => [
     href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
   },
 ];
+// Dynamically import only on client-side
+if (typeof window !== "undefined") {
+  import('@syncfusion/ej2-base').then((ej2base) => {
+    if (typeof ej2base.registerLicense === 'function') {
+      ej2base.registerLicense(import.meta.env.VITE_SYNCFUSION_LICENSE_KEY);
+    } else {
+      console.warn("registerLicense is not a function");
+    }
+  }).catch((err) => {
+    console.error("Failed to load Syncfusion license module:", err);
+  });
+}
+
+
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
